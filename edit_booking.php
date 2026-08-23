@@ -60,7 +60,7 @@ if ($isPost) {
 $pageTitle = 'Edit Booking';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<section class="page-banner compact-banner"><div class="container"><span class="eyebrow">MODIFY BOOKING</span><h1><?= e($booking['booking_code']) ?></h1><p>Update your visit details below.</p></div></section>
+<section class="page-banner compact-banner"><div class="container"><h1>Edit Booking</h1><p>Booking code: <?= e($booking['booking_code']) ?></p></div></section>
 <section class="container py-5">
     <div class="form-card mx-auto">
         <?php if ($errors): ?><div class="alert alert-danger"><ul class="mb-0"><?php foreach ($errors as $error): ?><li><?= e($error) ?></li><?php endforeach; ?></ul></div><?php endif; ?>

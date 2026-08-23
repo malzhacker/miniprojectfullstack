@@ -46,7 +46,7 @@ miniprojectfullstack/
 - PHP 8.1 or newer with the `mysqli` extension
 - MySQL 8.0.16+ or MariaDB 10.4+
 - Apache (XAMPP is suitable)
-- Internet access for the pinned Bootstrap and Google Fonts CDN files
+- Internet access for the Bootstrap 5.3.3 CDN file
 
 ## Setup using XAMPP
 
@@ -70,7 +70,7 @@ The connection can also use environment variables: `DB_HOST`, `DB_USER`, `DB_PAS
 
 - Plain HTTP is acceptable only for the local `localhost` classroom demo. Use HTTPS for any LAN or public deployment so passwords and session cookies are encrypted in transit.
 - The session and remembered-username cookies automatically use the `Secure` flag when PHP detects HTTPS.
-- Bootstrap 5.3.3 and Google Fonts are loaded from CDNs. Download and serve them locally if the demonstration computer has no internet connection.
+- Bootstrap 5.3.3 is loaded from a CDN. Download and serve it locally if the demonstration computer has no internet connection.
 
 ## Suggested demonstration flow
 

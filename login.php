@@ -84,9 +84,8 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container">
         <div class="form-card login-card mx-auto">
             <div class="text-center mb-4">
-                <div class="login-icon">KZ</div>
-                <h1 class="mt-3">Customer Login</h1>
-                <p class="text-secondary">Enter your details to continue booking.</p>
+                <h1>Customer Login</h1>
+                <p class="text-secondary">Enter your username and password.</p>
             </div>
             <?php if ($error): ?><div class="alert alert-danger" role="alert"><?= e($error) ?></div><?php endif; ?>
             <form method="post">

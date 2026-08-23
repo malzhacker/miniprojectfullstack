@@ -68,9 +68,8 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container">
         <div class="form-card mx-auto">
             <div class="form-card-heading">
-                <span class="eyebrow text-danger">NEW CUSTOMER</span>
-                <h1>Create your account</h1>
-                <p>Register once, then manage all your bookings online.</p>
+                <h1>Create Account</h1>
+                <p>Please fill in the registration form.</p>
             </div>
 
             <?php if ($errors): ?>

@@ -37,10 +37,10 @@ $bookings = $statement->get_result()->fetch_all(MYSQLI_ASSOC);
 $pageTitle = 'Booking History';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<section class="page-banner compact-banner"><div class="container d-md-flex justify-content-between align-items-end"><div><span class="eyebrow">CUSTOMER AREA</span><h1>Booking History</h1><p class="mb-0">View and manage tickets booked using your account.</p></div><a class="btn btn-warning mt-3 mt-md-0" href="booking.php">+ New Booking</a></div></section>
+<section class="page-banner compact-banner"><div class="container d-md-flex justify-content-between align-items-end"><div><h1>Booking History</h1><p class="mb-0">View and manage your bookings.</p></div><a class="btn btn-warning mt-3 mt-md-0" href="booking.php">New Booking</a></div></section>
 <section class="container py-5">
     <?php if (!$bookings): ?>
-        <div class="empty-state"><div class="empty-icon">🎟</div><h2>No bookings yet</h2><p>When you make a booking, it will appear here.</p><a class="btn btn-danger" href="booking.php">Book Your First Ticket</a></div>
+        <div class="empty-state"><h2>No bookings yet</h2><p>When you make a booking, it will appear here.</p><a class="btn btn-danger" href="booking.php">Book Ticket</a></div>
     <?php else: ?>
         <div class="table-responsive history-table-wrap">
             <table class="table align-middle history-table">

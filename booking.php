@@ -43,13 +43,13 @@ $pageTitle = 'Book Ticket';
 require_once __DIR__ . '/includes/header.php';
 ?>
 <section class="page-banner">
-    <div class="container"><span class="eyebrow">CUSTOMER AREA</span><h1>Book Your Ticket</h1><p>Complete the details below and review your booking before payment.</p></div>
+    <div class="container"><h1>Book Ticket</h1><p>Enter your visit and ticket details.</p></div>
 </section>
 <section class="container py-5">
     <div class="row g-4">
         <div class="col-lg-7">
             <div class="content-card">
-                <div class="card-title-row"><div><span class="mini-label">STEP 1 OF 2</span><h2>Visit details</h2></div><span class="badge text-bg-warning">Booking Form</span></div>
+                <h2 class="h4 mb-4">Visit Details</h2>
                 <?php if ($errors): ?>
                     <div class="alert alert-danger"><ul class="mb-0"><?php foreach ($errors as $error): ?><li><?= e($error) ?></li><?php endforeach; ?></ul></div>
                 <?php endif; ?>
@@ -82,8 +82,7 @@ require_once __DIR__ . '/includes/header.php';
         </div>
         <div class="col-lg-5">
             <div class="content-card mb-4">
-                <span class="mini-label">ACCOUNT INFORMATION</span>
-                <h2 class="h4 mt-2">Booking for</h2>
+                <h2 class="h4">Account Information</h2>
                 <dl class="user-details mb-0">
                     <div><dt>Full name</dt><dd><?= e($_SESSION['fullname']) ?></dd></div>
                     <div><dt>Phone</dt><dd><?= e($_SESSION['phone']) ?></dd></div>

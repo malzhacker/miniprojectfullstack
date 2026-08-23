@@ -45,11 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'Confirm Booking';
 require_once __DIR__ . '/includes/header.php';
 ?>
-<section class="page-banner compact-banner"><div class="container"><span class="eyebrow">STEP 2 OF 2</span><h1>Confirm Your Booking</h1><p>Check every detail before saving it.</p></div></section>
+<section class="page-banner compact-banner"><div class="container"><h1>Confirm Booking</h1><p>Check the booking details before saving.</p></div></section>
 <section class="container py-5">
     <div class="confirmation-card mx-auto">
         <?php if ($error): ?><div class="alert alert-danger"><?= e($error) ?></div><?php endif; ?>
-        <div class="confirmation-heading"><div><span class="mini-label">BOOKING PREVIEW</span><h2>KidZania Kuala Lumpur</h2></div><span class="preview-stamp">PREVIEW</span></div>
+        <div class="confirmation-heading"><h2>Booking Details</h2></div>
         <div class="ticket-summary">
             <div><span>Customer</span><strong><?= e($_SESSION['fullname']) ?></strong></div>
             <div><span>Phone</span><strong><?= e($_SESSION['phone']) ?></strong></div>
