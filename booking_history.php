@@ -1,9 +1,34 @@
 <?php
-require_once __DIR__ . '/includes/auth_check.php';
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config.php';
+requireCustomer();
 
 $connection = getDatabaseConnection();
 $userId = (int) $_SESSION['user_id'];
+
+// Delete is handled here because it belongs to booking history management.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && postString('action') === 'delete') {
+    if (!verifyCsrfToken()) {
+        setFlash('danger', 'The delete request has expired. Please try again.');
+        redirect('booking_history.php');
+    }
+
+    $bookingId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
+    if (!$bookingId) {
+        setFlash('danger', 'Invalid booking selected.');
+        redirect('booking_history.php');
+    }
+
+    $delete = $connection->prepare('DELETE FROM bookings WHERE id = ? AND user_id = ?');
+    $delete->bind_param('ii', $bookingId, $userId);
+    $delete->execute();
+
+    $message = $delete->affected_rows > 0
+        ? 'Booking has been deleted successfully.'
+        : 'Booking not found or access is not allowed.';
+    setFlash($delete->affected_rows > 0 ? 'success' : 'danger', $message);
+    redirect('booking_history.php');
+}
+
 $statement = $connection->prepare('SELECT id, booking_code, booking_date, ticket_category, unit_price, quantity, total_price, created_at FROM bookings WHERE user_id = ? ORDER BY created_at DESC');
 $statement->bind_param('i', $userId);
 $statement->execute();
@@ -38,8 +63,9 @@ require_once __DIR__ . '/includes/header.php';
                                     <button class="btn btn-sm btn-outline-secondary" type="button" disabled title="Editing closes one day before the visit">Edit</button>
                                 <?php endif; ?>
                                 <a class="btn btn-sm btn-outline-dark" href="print_ticket.php?id=<?= e($booking['id']) ?>" target="_blank">Print</a>
-                                <form method="post" action="delete_booking.php" class="delete-form">
+                                <form method="post" action="booking_history.php" class="delete-form">
                                     <?= csrfField() ?>
+                                    <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="<?= e($booking['id']) ?>">
                                     <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
                                 </form>

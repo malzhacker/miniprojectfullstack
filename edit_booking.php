@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/includes/auth_check.php';
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config.php';
+requireCustomer();
 
 $bookingId = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT) ?: filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT);
 if (!$bookingId) {

@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/includes/auth_check.php';
+require_once __DIR__ . '/config.php';
+requireCustomer();
 
 $prices = ticketPrices();
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';

@@ -28,7 +28,7 @@ $flash = getFlash();
                     <li class="nav-item"><a class="nav-link" href="booking.php">Book Ticket</a></li>
                     <li class="nav-item"><a class="nav-link" href="booking_history.php">Booking History</a></li>
                     <li class="nav-item ms-lg-3"><span class="navbar-text me-lg-3">Hi, <?= e($_SESSION['fullname']) ?></span></li>
-                    <li class="nav-item"><a class="btn btn-light btn-sm" href="logout.php">Logout</a></li>
+                    <li class="nav-item"><a class="btn btn-light btn-sm" href="login.php?action=logout">Logout</a></li>
                 <?php else: ?>
                     <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="login.php">Login</a></li>

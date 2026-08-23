@@ -16,6 +16,14 @@ function isLoggedIn(): bool
     return isset($_SESSION['user_id']);
 }
 
+function requireCustomer(): void
+{
+    if (!isLoggedIn() || ($_SESSION['role'] ?? '') !== 'customer') {
+        setFlash('warning', 'Please log in to access that page.');
+        redirect('login.php');
+    }
+}
+
 function postString(string $key, string $default = ''): string
 {
     $value = $_POST[$key] ?? $default;

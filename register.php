@@ -1,6 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/init.php';
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config.php';
 
 if (isLoggedIn()) {
     redirect('booking.php');

@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/includes/auth_check.php';
-require_once __DIR__ . '/config/database.php';
+require_once __DIR__ . '/config.php';
+requireCustomer();
 
 $draft = $_SESSION['booking_draft'] ?? null;
 if (!$draft || (int) $draft['user_id'] !== (int) $_SESSION['user_id'] || time() - (int) $draft['created_at'] > 900) {

@@ -19,29 +19,27 @@ Mini Project 1 for **DFP40443 Full Stack Web Development**. This is a simple PHP
 ## Project structure
 
 ```text
-kidzania-eticketing/
+miniprojectfullstack/
 ├── assets/
 │   ├── css/style.css
 │   └── js/validation.js
-├── config/database.php
 ├── database/kidzania_db.sql
 ├── includes/
-│   ├── auth_check.php
-│   ├── footer.php
 │   ├── functions.php
 │   ├── header.php
-│   └── init.php
+│   └── footer.php
+├── config.php
 ├── index.php
 ├── register.php
 ├── login.php
-├── logout.php
 ├── booking.php
 ├── confirm_booking.php
 ├── booking_history.php
 ├── edit_booking.php
-├── delete_booking.php
 └── print_ticket.php
 ```
+
+`config.php` contains the database and session setup. Logout is handled by `login.php`, while deletion is handled by `booking_history.php`, keeping related actions together.
 
 ## Requirements
 
@@ -56,7 +54,7 @@ kidzania-eticketing/
 2. Copy the project folder into `C:/xampp/htdocs/`.
 3. Open phpMyAdmin at `http://localhost/phpmyadmin`.
 4. Choose **Import**, then select `database/kidzania_db.sql`.
-5. Check `config/database.php`. The default XAMPP details are already used:
+5. Check `config.php`. The default XAMPP details are already used:
    - Host: `localhost`
    - User: `root`
    - Password: empty
